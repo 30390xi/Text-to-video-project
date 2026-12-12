@@ -53,6 +53,21 @@
 
 ---
 
+## 🧩 Agent Skills：把编排方法开放出来
+
+两个应用背后的编排方法，按开放的 [Agent Skills](https://github.com/agentskills/agentskills) 格式（文件夹 + `SKILL.md`）整理在 [`skills/`](skills/) 里。离开本应用，Claude Code 等 Agent 也能直接用：
+
+| Skill | 用途 |
+|---|---|
+| [`one-minute-director`](skills/one-minute-director/SKILL.md) | 点子 → 可审核的分镜 → 每镜提示词；导演意见 → 改动最小的修改方案（沿用 / 重拍），附完整示例 |
+| [`style-swap-lab`](skills/style-swap-lab/SKILL.md) | 与画风无关的分镜、不变量（角色特征 + 事件顺序）、12 种风格的描述、试镜与一致性检查 |
+| [`teleai-seedance-video-api`](skills/teleai-seedance-video-api/SKILL.md) | 天翼 / 火山方舟视频接口的差异、必踩的坑、错误码，以及一个零依赖的调用脚本 `scripts/t2v.mjs` |
+
+- **和应用是同一套规则**：情绪、镜头偏好、风格库由 `npm run skills:sync` 从代码生成。`test/skills.test.js` 会检查时长规则、模型 ID、接口地址是否与代码一致，并逐一比对独立脚本和应用发出的请求体，规则改了测试就会报错。
+- **在 Claude Code 里使用**：把 `skills/` 下的文件夹复制到项目的 `.claude/skills/`，或者个人目录的 `~/.claude/skills/`。
+
+---
+
 ## 🚀 快速开始（在自己电脑上运行）
 
 **1. 安装 Node.js 22**：从 <https://nodejs.org/zh-cn> 下载 LTS 版本（需要 20.19 以上或 22.12 以上）。
@@ -143,8 +158,9 @@ web/
   director/    再来一条
   style-lab/   百变片场
   shared/      共享组件、样式、接口封装
+skills/        Agent Skills：两个应用的编排方法 + 视频接口要点
 test/          自动化测试（node:test，不消耗额度）
-scripts/       dev 开发模式、doctor 环境自检、smoke 接口联调
+scripts/       dev 开发模式、doctor 环境自检、smoke 接口联调、sync-skills 生成 Skill 参考文件
 ```
 
 ## 🧪 开发与测试
@@ -155,6 +171,7 @@ npm test         # 自动化测试：接口适配、编排、队列、两个应�
 npm run smoke -- --dry-run                 # 只打印发给视频模型的请求体
 npm run smoke -- --prompt "一只橘猫在雨夜奔跑"  # 用当前配置真实生成一条 5 秒视频
 npm run smoke -- --llm                     # 测试编排大模型能否正常返回 JSON
+npm run skills:sync                        # 改了情绪、镜头偏好或风格库后，重新生成 Skill 的参考文件
 ```
 
 ## 🎤 路演建议（8 分钟）
