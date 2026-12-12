@@ -155,3 +155,12 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# ===== 本项目 =====
+# 运行时数据：生成的视频、项目记录、本地设置（含 API Key），都不进仓库
+data/
+outputs/
+*.part
+.DS_Store
+# 活动方的操作指南文档，只在本地参考，不公开到仓库
+*.docx
