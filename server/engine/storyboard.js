@@ -37,29 +37,58 @@ export function clampTotal(total) {
   return Math.min(TOTAL_LIMITS.max, Math.max(TOTAL_LIMITS.min, n));
 }
 
-/** 按比例把时长配平成整数秒，总和等于 total，每段都在 [minShot, maxShot] 内。 */
+/**
+ * 按比例把时长配平成整数秒：总和等于 total，每段都在 [minShot, maxShot] 内，
+ * 并且要得越多的镜头分到的时长不会比要得少的短（先带上下限按比例分配，再按最大余数取整）。
+ */
 export function rebalanceDurations(durations, total, { minShot, maxShot } = SHOT_LIMITS) {
   const n = durations.length;
   if (!n) return [];
   const target = Math.min(n * maxShot, Math.max(n * minShot, Math.round(total)));
   const raw = durations.map((d) => (Number.isFinite(Number(d)) && Number(d) > 0 ? Number(d) : target / n));
-  const sum = raw.reduce((a, b) => a + b, 0);
-  const out = raw.map((d) => Math.min(maxShot, Math.max(minShot, Math.round((d * target) / sum))));
-  let diff = target - out.reduce((a, b) => a + b, 0);
-  for (let guard = 0; diff !== 0 && guard < 1000; guard += 1) {
-    const step = diff > 0 ? 1 : -1;
-    let best = -1;
-    let bestRoom = 0;
-    out.forEach((d, i) => {
-      const room = step > 0 ? maxShot - d : d - minShot;
-      if (room > bestRoom) {
-        bestRoom = room;
-        best = i;
+
+  // 1) 连续分配：超出上下限的镜头固定在边界，其余按比例分剩下的时长，直到没有越界
+  const exact = new Array(n).fill(0);
+  const fixed = new Array(n).fill(false);
+  for (let round = 0; round <= n; round += 1) {
+    const free = raw.map((_, i) => i).filter((i) => !fixed[i]);
+    if (!free.length) break;
+    const remaining = target - exact.reduce((sum, x, i) => (fixed[i] ? sum + x : sum), 0);
+    const weight = free.reduce((sum, i) => sum + raw[i], 0);
+    let changed = false;
+    for (const i of free) {
+      exact[i] = (raw[i] * remaining) / weight;
+      if (exact[i] < minShot || exact[i] > maxShot) {
+        exact[i] = Math.min(maxShot, Math.max(minShot, exact[i]));
+        fixed[i] = true;
+        changed = true;
       }
-    });
-    if (best < 0) break;
-    out[best] += step;
-    diff -= step;
+    }
+    if (!changed) break;
+  }
+
+  // 2) 取整：先向下取整，差的秒数按小数部分从大到小补（同等时原本要得多的优先）
+  const out = exact.map((x) => Math.min(maxShot, Math.max(minShot, Math.floor(x + 1e-9))));
+  let rest = target - out.reduce((a, b) => a + b, 0);
+  const order = exact
+    .map((x, i) => ({ i, frac: x - Math.floor(x + 1e-9), weight: raw[i] }))
+    .sort((a, b) => b.frac - a.frac || b.weight - a.weight);
+  while (rest !== 0) {
+    let progressed = false;
+    // 补秒数时按小数部分从大到小；扣秒数时反过来，从小数部分最小的开始
+    for (const { i } of rest > 0 ? order : [...order].reverse()) {
+      if (rest === 0) break;
+      if (rest > 0 && out[i] < maxShot) {
+        out[i] += 1;
+        rest -= 1;
+        progressed = true;
+      } else if (rest < 0 && out[i] > minShot) {
+        out[i] -= 1;
+        rest += 1;
+        progressed = true;
+      }
+    }
+    if (!progressed) break;
   }
   return out;
 }
@@ -73,7 +102,8 @@ function resolveCast(names, actionText, characters) {
   const result = new Set();
   for (const raw of arr(names)) {
     const name = text(raw, 16);
-    const hit = characters.find((c) => c.name === name) ?? characters.find((c) => c.name.includes(name) || name.includes(c.name));
+    if (!name) continue;
+    const hit = characters.find((c) => c.name === name) ?? characters.find((c) => c.name && (c.name.includes(name) || name.includes(c.name)));
     if (hit) result.add(hit.name);
   }
   for (const c of characters) if (actionText.includes(c.name)) result.add(c.name);
@@ -104,7 +134,9 @@ function fitShotCount(shots, { min, max }) {
   return list;
 }
 
-function normalizeShotFields(s = {}) {
+function normalizeShotFields(value) {
+  // 大模型或前端可能给出 null / 字符串等异常条目，按空镜头处理（随后会被过滤掉）
+  const s = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
   return {
     title: text(s.title, FIELD_MAX.title),
     purpose: text(s.purpose, FIELD_MAX.purpose),
@@ -140,8 +172,11 @@ function finalizeShots(rawShots, characters, total) {
   }));
 }
 
+const asObject = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value : {});
+
 /** 「再来一条」的分镜：人物有固定外观，整体有统一视觉风格。 */
-export function normalizeDirectorStory(raw = {}, { total }) {
+export function normalizeDirectorStory(input, { total }) {
+  const raw = asObject(input);
   const target = clampTotal(total);
   const characters = arr(raw.characters)
     .map((c, i) => ({ name: text(c?.name, 12) || `角色${i + 1}`, look: text(c?.look ?? c?.appearance, 140) }))
@@ -160,7 +195,8 @@ export function normalizeDirectorStory(raw = {}, { total }) {
 }
 
 /** 「百变片场」的分镜：只写内容不写画风；角色只记不随风格改变的特征。 */
-export function normalizeStyleStory(raw = {}, { total }) {
+export function normalizeStyleStory(input, { total }) {
+  const raw = asObject(input);
   const target = clampTotal(total);
   const characters = arr(raw.characters)
     .map((c, i) => ({
@@ -229,6 +265,8 @@ export function sanitizeEditedStory(story = {}, { app }) {
 }
 
 function normalizeFieldValue(field, value) {
+  // 空值表示"不改"，而不是"改成默认值"
+  if (value === null || value === undefined || (typeof value === 'string' && value.trim() === '')) return undefined;
   if (field === 'duration') {
     const n = Math.round(Number(value));
     if (!Number.isFinite(n)) return undefined;

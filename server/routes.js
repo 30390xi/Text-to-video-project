@@ -60,6 +60,12 @@ export function createApiRouter(ctx) {
   const serviceFor = (project) => (project.app === 'director' ? director : styleLab);
   const send = (res, project) => res.json(serializeProject(project, ctx));
 
+  // 接口数据实时变化，禁止浏览器和代理缓存（否则轮询会拿到旧数据）
+  r.use((req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    next();
+  });
+
   r.get('/health', async (req, res) => {
     res.json({ ok: true, ffmpeg: Boolean(await findFfmpeg()), time: new Date().toISOString() });
   });
@@ -261,6 +267,18 @@ export function createApiRouter(ctx) {
     const project = store.require(req.params.id);
     requireApp(project, 'style-lab');
     send(res, await styleLab.startStyleFilms(project.id, req.body ?? {}));
+  });
+
+  r.post('/projects/:id/custom-styles', async (req, res) => {
+    const project = store.require(req.params.id);
+    requireApp(project, 'style-lab');
+    send(res, await styleLab.addCustomStyle(project.id, req.body ?? {}));
+  });
+
+  r.delete('/projects/:id/custom-styles/:styleId', async (req, res) => {
+    const project = store.require(req.params.id);
+    requireApp(project, 'style-lab');
+    send(res, await styleLab.removeCustomStyle(project.id, req.params.styleId));
   });
 
   r.post('/projects/:id/compares', async (req, res) => {

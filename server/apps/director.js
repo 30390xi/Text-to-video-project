@@ -196,16 +196,29 @@ export class DirectorService extends BaseService {
     const story = structuredClone(revision.story);
     const forceSlots = [];
     const keepMap = {};
+    // 原版本里这一镜的视频还能用（成功或还在生成），才能直接沿用
+    const reusableBaseShot = (slotId) => {
+      const baseSlot = base.slots.find((s) => s.slotId === slotId);
+      const status = baseSlot && project.shots[baseSlot.shotId]?.status;
+      return status && status !== 'failed' ? baseSlot.shotId : null;
+    };
     for (const d of revision.diff) {
       const choice = overrides[d.shotId];
-      if (choice === 'regenerate' && d.status === 'keep') forceSlots.push(d.shotId);
-      if (choice === 'keep' && d.status === 'update') {
-        const baseSlot = base.slots.find((s) => s.slotId === d.shotId);
+      if (d.status === 'keep') {
+        if (choice === 'regenerate') {
+          forceSlots.push(d.shotId);
+        } else {
+          // 方案说"沿用"就一定沿用原视频——即使全局设定变了（比如锁定的镜头），也不重拍、不花额度
+          const keepId = reusableBaseShot(d.shotId);
+          if (keepId) keepMap[d.shotId] = keepId;
+        }
+      } else if (d.status === 'update' && choice === 'keep') {
+        const keepId = reusableBaseShot(d.shotId);
         const baseShot = base.story.shots.find((s) => s.id === d.shotId);
         const idx = story.shots.findIndex((s) => s.id === d.shotId);
-        if (baseSlot && baseShot && idx >= 0) {
+        if (keepId && baseShot && idx >= 0) {
           story.shots[idx] = structuredClone(baseShot);
-          keepMap[d.shotId] = baseSlot.shotId;
+          keepMap[d.shotId] = keepId;
         }
       }
     }

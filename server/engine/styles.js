@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+
 /**
  * 「百变片场」的风格库。
  * prompt：放在每个镜头提示词最前面的风格描述（只写画风，不写内容）
@@ -107,12 +109,12 @@ export function findStyle(id) {
   return STYLE_PRESETS.find((s) => s.id === id);
 }
 
-/** 自定义风格：用户输入一句画风描述。 */
+/** 自定义风格：用户输入一句画风描述。编号由名字和完整描述哈希得到，不同的描述不会撞号。 */
 export function customStyle(name, description) {
   const clean = String(description ?? '').replace(/\s+/g, ' ').trim().slice(0, 120);
   const label = String(name ?? '').trim().slice(0, 8) || '自定义';
   return {
-    id: `custom-${Buffer.from(label + clean).toString('base64url').slice(0, 10)}`,
+    id: `custom-${createHash('sha1').update(`${label}\n${clean}`).digest('hex').slice(0, 12)}`,
     name: label,
     tagline: '自定义风格',
     prompt: clean,

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6d717c"/>
+    </marker>
+  </defs>
+  <rect width="960" height="330" rx="18" fill="#0c0d10"/>
+  <text x="30" y="40" fill="#ffbe50" font-size="13" font-weight="700" letter-spacing="2">再来一条 · 使用流程</text>
+  <g font-size="14" fill="#edebe7">
+    <g transform="translate(30 62)">
+      <rect width="130" height="86" rx="12" fill="#15171c" stroke="#2d313b"/>
+      <text x="16" y="30" fill="#f5a524" font-weight="700">① 点子</text>
+      <text x="16" y="54" font-size="12" fill="#a8abb4">一句话 + 情绪</text>
+      <text x="16" y="72" font-size="12" fill="#a8abb4">+ 镜头偏好</text>
+    </g>
+    <g transform="translate(184 62)">
+      <rect width="140" height="86" rx="12" fill="#15171c" stroke="#2d313b"/>
+      <text x="16" y="30" fill="#f5a524" font-weight="700">② AI 分镜</text>
+      <text x="16" y="54" font-size="12" fill="#a8abb4">2–5 镜 · 人物外观</text>
+      <text x="16" y="72" font-size="12" fill="#a8abb4">逐镜可改、可锁定</text>
+    </g>
+    <g transform="translate(348 62)">
+      <rect width="150" height="86" rx="12" fill="#15171c" stroke="#2d313b"/>
+      <text x="16" y="30" fill="#f5a524" font-weight="700">③ 开拍 Take 1</text>
+      <text x="16" y="54" font-size="12" fill="#a8abb4">并发生成 · 实时进度</text>
+      <text x="16" y="72" font-size="12" fill="#a8abb4">自动拼接带字幕成片</text>
+    </g>
+    <g transform="translate(522 62)">
+      <rect width="140" height="86" rx="12" fill="#15171c" stroke="#2d313b"/>
+      <text x="16" y="30" fill="#f5a524" font-weight="700">④ 导演意见</text>
+      <text x="16" y="54" font-size="12" fill="#a8abb4">"只把结尾改得</text>
+      <text x="16" y="72" font-size="12" fill="#a8abb4">更悬疑"</text>
+    </g>
+    <g transform="translate(686 62)">
+      <rect width="244" height="86" rx="12" fill="#1d1812" stroke="#f5a524" stroke-opacity="0.6"/>
+      <text x="16" y="30" fill="#f5a524" font-weight="700">⑤ 修改方案 → Take 2</text>
+      <text x="16" y="54" font-size="12" fill="#a8abb4">AI 判断改哪几镜，其余原样沿用</text>
+      <text x="16" y="72" font-size="12" fill="#a8abb4">导演可逐镜改成"沿用/重拍"再开拍</text>
+    </g>
+    <g stroke="#6d717c" stroke-width="1.6" marker-end="url(#arr)">
+      <line x1="162" y1="105" x2="182" y2="105"/>
+      <line x1="326" y1="105" x2="346" y2="105"/>
+      <line x1="500" y1="105" x2="520" y2="105"/>
+      <line x1="664" y1="105" x2="684" y2="105"/>
+    </g>
+    <path d="M808 150 C808 190, 600 190, 600 152" fill="none" stroke="#6d717c" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arr)"/>
+    <text x="640" y="200" font-size="11.5" fill="#6d717c">可以一直"再来一条"</text>
+  </g>
+  <!-- Take 对比 -->
+  <g transform="translate(30 220)" font-size="12">
+    <text y="0" fill="#a8abb4">Take 1</text>
+    <rect x="60" y="-14" width="250" height="20" rx="5" fill="#2b2f38"/>
+    <rect x="316" y="-14" width="250" height="20" rx="5" fill="#2b2f38"/>
+    <rect x="572" y="-14" width="250" height="20" rx="5" fill="#2b2f38"/>
+    <text x="70" y="1" fill="#a8abb4">镜头1 交代环境</text>
+    <text x="326" y="1" fill="#a8abb4">镜头2 关键瞬间</text>
+    <text x="582" y="1" fill="#a8abb4">镜头3 情绪落点</text>
+    <text y="40" fill="#edebe7">Take 2</text>
+    <rect x="60" y="26" width="250" height="20" rx="5" fill="#3ec7b5" fill-opacity="0.35"/>
+    <rect x="316" y="26" width="250" height="20" rx="5" fill="#3ec7b5" fill-opacity="0.35"/>
+    <rect x="572" y="26" width="250" height="20" rx="5" fill="#f5a524" fill-opacity="0.75"/>
+    <text x="70" y="41" fill="#d9fff9">沿用（不花额度）</text>
+    <text x="326" y="41" fill="#d9fff9">沿用（不花额度）</text>
+    <text x="582" y="41" fill="#1b1203" font-weight="700">重拍：低调光、缓慢推近、留悬念</text>
+    <text x="836" y="41" fill="#ffbe50" font-size="12" font-weight="700">省 2/3</text>
+    <text y="84" fill="#6d717c" font-size="11.5">直接调模型：改一处就要重写提示词、整条重新生成，满意的部分也可能变掉。</text>
+  </g>
+</svg>

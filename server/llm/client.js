@@ -34,6 +34,15 @@ export function extractJson(text) {
   throw new LlmError('模型输出不是合法的 JSON', { userMessage: '大模型返回的格式不对，请重试' });
 }
 
+function parseObject(text) {
+  try {
+    const value = extractJson(text);
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
 /** 兼容 OpenAI Chat Completions 的客户端（天翼对话接口、DeepSeek、通义等都可以）。 */
 export class LlmClient {
   constructor({ baseUrl, apiKey, model, fetch: fetchImpl = globalThis.fetch, timeoutMs = 120_000, sleepFn = sleep } = {}) {
@@ -111,21 +120,21 @@ export class LlmClient {
     return { content, usage: res.json.usage, model: res.json.model ?? this.model };
   }
 
-  /** 要求输出 JSON；解析失败时让模型自己修正一次。 */
+  /** 要求输出一个 JSON 对象；解析失败或不是对象（数组、null 等）时让模型自己修正一次。 */
   async completeJson(messages, options = {}) {
     const first = await this.complete(messages, options);
-    try {
-      return { data: extractJson(first.content), usage: first.usage, model: first.model };
-    } catch {
-      const repaired = await this.complete(
-        [
-          ...messages,
-          { role: 'assistant', content: first.content },
-          { role: 'user', content: '上面的输出不是合法 JSON。请只输出一个合法的 JSON 对象，不要任何解释，也不要代码块标记。' },
-        ],
-        { ...options, temperature: 0.2 },
-      );
-      return { data: extractJson(repaired.content), usage: repaired.usage, model: repaired.model };
-    }
+    const parsed = parseObject(first.content);
+    if (parsed) return { data: parsed, usage: first.usage, model: first.model };
+    const repaired = await this.complete(
+      [
+        ...messages,
+        { role: 'assistant', content: first.content },
+        { role: 'user', content: '上面的输出不是一个合法的 JSON 对象。请只输出一个 JSON 对象（以 { 开头），不要任何解释，也不要代码块标记。' },
+      ],
+      { ...options, temperature: 0.2 },
+    );
+    const data = parseObject(repaired.content);
+    if (!data) throw new LlmError('模型输出不是 JSON 对象', { userMessage: '大模型返回的格式不对，请重试' });
+    return { data, usage: repaired.usage, model: repaired.model };
   }
 }

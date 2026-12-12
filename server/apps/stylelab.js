@@ -78,6 +78,26 @@ export class StyleLabService extends BaseService {
     return this.store.get(projectId);
   }
 
+  /** 新增一种自定义风格（存进项目，之后可以像预设风格一样选择）。 */
+  async addCustomStyle(projectId, { name, description } = {}) {
+    this.requireProject(projectId, APP);
+    if (!text(description, 120)) throw badRequest('写一句画风描述，比如：敦煌壁画风格，矿物颜料，飞天飘带');
+    const style = customStyle(name, description);
+    await this.store.update(projectId, (p) => {
+      p.customStyles ??= [];
+      if (!p.customStyles.some((s) => s.id === style.id)) p.customStyles.push(style);
+    });
+    return this.store.get(projectId);
+  }
+
+  async removeCustomStyle(projectId, styleId) {
+    this.requireProject(projectId, APP);
+    await this.store.update(projectId, (p) => {
+      p.customStyles = (p.customStyles ?? []).filter((s) => s.id !== styleId);
+    });
+    return this.store.get(projectId);
+  }
+
   /** 预设风格 + 项目里保存的自定义风格；新的自定义风格会存进项目。 */
   #resolveStyles(project, styleIds = [], customStyles = []) {
     const fresh = customStyles

@@ -10,12 +10,19 @@ export class Orchestrator {
   constructor({ settings, fetch } = {}) {
     this.settings = settings;
     this.fetch = fetch;
+    this.clients = new Map();
   }
 
+  /** 同一套配置复用同一个客户端（它会记住"这个模型不支持 response_format"，避免每次多失败一次）。 */
   #client() {
     const cfg = this.settings.llmConfig();
     if (cfg.mode !== 'live') return { client: null, cfg };
-    return { client: new LlmClient({ baseUrl: cfg.baseUrl, apiKey: cfg.apiKey, model: cfg.model, fetch: this.fetch }), cfg };
+    const key = `${cfg.baseUrl}|${cfg.model}|${cfg.apiKey}`;
+    if (!this.clients.has(key)) {
+      this.clients.clear();
+      this.clients.set(key, new LlmClient({ baseUrl: cfg.baseUrl, apiKey: cfg.apiKey, model: cfg.model, fetch: this.fetch }));
+    }
+    return { client: this.clients.get(key), cfg };
   }
 
   async #run(messages, fallback, { useTemplate = false, temperature = 0.8 } = {}) {

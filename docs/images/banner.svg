@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+  <defs>
+    <radialGradient id="glowA" cx="85%" cy="0%" r="70%">
+      <stop offset="0" stop-color="#f5a524" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#f5a524" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="90%" cy="10%" r="70%">
+      <stop offset="0" stop-color="#c8402a" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#c8402a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="300" rx="22" fill="#111214"/>
+  <!-- 再来一条 -->
+  <rect x="16" y="16" width="456" height="268" rx="18" fill="#15171c"/>
+  <rect x="16" y="16" width="456" height="268" rx="18" fill="url(#glowA)"/>
+  <rect x="44" y="44" width="46" height="46" rx="13" fill="#f5a524"/>
+  <path d="M55 70h24v10a3 3 0 0 1-3 3H58a3 3 0 0 1-3-3z M55 70l-1-5 22-4 1 5z" fill="none" stroke="#1b1203" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="44" y="126" fill="#ffbe50" font-size="13" letter-spacing="2.5" font-weight="700">方向 02 · 一分钟新手导演</text>
+  <text x="44" y="176" fill="#edebe7" font-size="44" font-weight="800" letter-spacing="5">再来一条</text>
+  <text x="44" y="214" fill="#a8abb4" font-size="15">一个点子，先试拍一版；</text>
+  <text x="44" y="240" fill="#a8abb4" font-size="15">一句导演意见，只重拍需要改的镜头。</text>
+  <g transform="translate(330 214)">
+    <rect width="34" height="22" rx="4" fill="#3ec7b5" fill-opacity="0.35"/>
+    <rect x="38" width="34" height="22" rx="4" fill="#3ec7b5" fill-opacity="0.35"/>
+    <rect x="76" width="34" height="22" rx="4" fill="#f5a524" fill-opacity="0.7"/>
+    <text x="0" y="40" fill="#6d717c" font-size="11">沿用 · 沿用 · 重拍</text>
+  </g>
+  <!-- 百变片场 -->
+  <rect x="488" y="16" width="456" height="268" rx="18" fill="#f4efe4"/>
+  <rect x="488" y="16" width="456" height="268" rx="18" fill="url(#glowB)"/>
+  <rect x="516" y="44" width="46" height="46" rx="13" fill="#c8402a"/>
+  <circle cx="539" cy="67" r="12" fill="none" stroke="#fff" stroke-width="2.4"/>
+  <circle cx="534" cy="63" r="2" fill="#fff"/><circle cx="541" cy="60" r="2" fill="#fff"/><circle cx="546" cy="66" r="2" fill="#fff"/>
+  <text x="516" y="126" fill="#b23522" font-size="13" letter-spacing="2.5" font-weight="700">方向 05 · 风格变装实验室</text>
+  <text x="516" y="176" fill="#1f1c17" font-size="44" font-weight="800" letter-spacing="5" font-family="Songti SC, STSong, Noto Serif SC, serif">百变片场</text>
+  <text x="516" y="214" fill="#5c554a" font-size="15">同一个场景，剪纸、黏土、水墨……</text>
+  <text x="516" y="240" fill="#5c554a" font-size="15">风格换了，故事还认得出来。</text>
+  <g transform="translate(806 206)">
+    <rect width="30" height="30" rx="7" fill="#c1121f"/>
+    <rect x="36" width="30" height="30" rx="7" fill="#f4a261"/>
+    <rect x="72" width="30" height="30" rx="7" fill="#1b1b1b"/>
+  </g>
+</svg>

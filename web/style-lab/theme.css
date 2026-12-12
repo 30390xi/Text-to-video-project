@@ -1,0 +1,71 @@
+/* 「百变片场」：宣纸底色，朱砂红与花青蓝点缀，标题用宋体 */
+body.theme-lab {
+  --bg: #f4efe4;
+  --bg-elev: #fffdf8;
+  --panel: #fffdf8;
+  --panel-2: #efe8da;
+  --border: #e5dccb;
+  --border-strong: #d8cbb3;
+  --border-hover: #b9aa8f;
+  --text: #1f1c17;
+  --text-2: #5c554a;
+  --text-3: #958b7a;
+  --accent: #c8402a;
+  --accent-hover: #b23522;
+  --accent-ink: #fff;
+  --accent-text: #b23522;
+  --accent-soft: rgba(200, 64, 42, 0.09);
+  --accent-soft-2: rgba(200, 64, 42, 0.16);
+  --accent-border: rgba(200, 64, 42, 0.32);
+  --accent-glow: 0 8px 20px -10px rgba(200, 64, 42, 0.55);
+  --ok: #2c7a5f;
+  --ok-soft: rgba(44, 122, 95, 0.11);
+  --keep: #2c7a5f;
+  --warn: #a86a12;
+  --warn-soft: rgba(183, 121, 31, 0.12);
+  --danger: #bf3a2b;
+  --danger-soft: rgba(191, 58, 43, 0.1);
+  --info: #2b4c7e;
+  --info-soft: rgba(43, 76, 126, 0.09);
+  --new: #6b4fbb;
+  --new-soft: rgba(107, 79, 187, 0.11);
+  --shadow-sm: 0 1px 2px rgba(60, 45, 20, 0.06), 0 1px 1px rgba(60, 45, 20, 0.03);
+  --shadow: 0 14px 40px -18px rgba(60, 45, 20, 0.35);
+  --shadow-lg: 0 30px 70px -20px rgba(60, 45, 20, 0.4);
+  --header-bg: rgba(244, 239, 228, 0.94);
+  --sidebar-bg: rgba(255, 253, 248, 0.45);
+  --input-bg: #fffdf8;
+  --tile-bg: #2b2722;
+  --tile-text: rgba(255, 255, 255, 0.86);
+  --shimmer: rgba(255, 255, 255, 0.6);
+  --overlay: rgba(40, 30, 15, 0.32);
+  --scroll: rgba(90, 70, 40, 0.22);
+  --font-display: 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif;
+  color-scheme: light;
+  background:
+    radial-gradient(900px 500px at 100% -10%, rgba(200, 64, 42, 0.07), transparent 60%),
+    radial-gradient(800px 500px at -10% 110%, rgba(43, 76, 126, 0.07), transparent 60%),
+    var(--bg);
+}
+
+.theme-lab .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--accent-text);
+  font-weight: 650;
+}
+.theme-lab .seal {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font-display);
+}

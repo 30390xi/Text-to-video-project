@@ -49,6 +49,7 @@ export async function runGeneration(
   let interval = pollIntervalMs;
   let unknownStreak = 0;
   for (;;) {
+    if (signal?.aborted) throw signal.reason ?? new Error('aborted');
     if (elapsed() > timeoutMs) {
       throw new VideoApiError(`[${provider.id}] task ${taskId} timed out`, {
         provider: provider.id,
@@ -66,6 +67,8 @@ export async function runGeneration(
 
     if (task.status === 'succeeded') {
       await onStatus({ phase: 'downloading', taskId, elapsedMs: elapsed() });
+      // 已被取消（比如项目被删除）就不再写文件
+      if (signal?.aborted) throw signal.reason ?? new Error('aborted');
       if (outputPath) {
         if (task.localFile) {
           await fs.promises.mkdir(path.dirname(outputPath), { recursive: true });

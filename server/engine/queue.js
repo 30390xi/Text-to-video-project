@@ -32,6 +32,32 @@ export class GenerationQueue {
     this.pending = new Map();
     this.running = new Map();
     this.active = new Set();
+    this.controllers = new Map();
+    // 项目被删除：取消它正在跑和排队的任务，不再往它的目录里写文件
+    store.on('removed', (projectId) => this.#dropProject(projectId));
+  }
+
+  #dropProject(projectId) {
+    for (const [key, controller] of this.controllers) {
+      if (key.startsWith(`${projectId}:`)) controller.abort(new Error('project removed'));
+    }
+    for (const [provider, list] of this.pending) {
+      this.pending.set(
+        provider,
+        list.filter((job) => {
+          if (job.projectId !== projectId) return true;
+          this.active.delete(job.key);
+          return false;
+        }),
+      );
+    }
+  }
+
+  /** 项目已删除时，清掉生成过程中可能被重新创建的目录。 */
+  async #cleanupRemoved(projectId) {
+    if (this.store.get(projectId)) return false;
+    await fs.promises.rm(this.store.dir(projectId), { recursive: true, force: true }).catch(() => {});
+    return true;
   }
 
   limit(providerId) {
@@ -106,9 +132,11 @@ export class GenerationQueue {
     });
   }
 
-  async #run({ projectId, shotId }) {
+  async #run({ projectId, shotId, key }) {
     const shot = this.store.get(projectId)?.shots[shotId];
     if (!shot) return;
+    const controller = new AbortController();
+    this.controllers.set(key, controller);
     const startedAt = new Date().toISOString();
     await this.#patch(projectId, shotId, (s) => {
       s.status = s.taskId ? 'running' : 'submitting';
@@ -128,9 +156,11 @@ export class GenerationQueue {
           outputPath: clipFile,
           pollIntervalMs: this.pollIntervalMs,
           sleepFn: this.sleepFn,
+          signal: controller.signal,
           onStatus: (st) => this.#onStatus(projectId, shotId, st),
         },
       );
+      if (await this.#cleanupRemoved(projectId)) return;
 
       const clip = { file: clipRel.split(path.sep).join('/'), url: this.store.url(projectId, 'clips', `${shotId}.mp4`) };
       if (await findFfmpeg()) {
@@ -156,6 +186,7 @@ export class GenerationQueue {
         s.phaseNote = null;
       });
     } catch (err) {
+      if (controller.signal.aborted || (await this.#cleanupRemoved(projectId))) return;
       this.log.warn(`[queue] 镜头 ${shotId} 生成失败：${err.message}`);
       await this.#patch(projectId, shotId, (s) => {
         s.status = 'failed';
@@ -163,6 +194,9 @@ export class GenerationQueue {
         s.finishedAt = new Date().toISOString();
         s.phaseNote = null;
       });
+    } finally {
+      this.controllers.delete(key);
+      if (!this.store.get(projectId)) await this.#cleanupRemoved(projectId);
     }
   }
 

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#8a8f99"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" rx="18" fill="#fbfaf7"/>
+  <text x="30" y="40" font-size="15" font-weight="800" fill="#1f1c17">技术架构</text>
+
+  <!-- 前端 -->
+  <g transform="translate(30 60)">
+    <rect width="900" height="86" rx="12" fill="#eef1f7" stroke="#c9d1e3"/>
+    <text x="18" y="28" font-size="13" font-weight="700" fill="#2b4c7e">前端 · Vue 3 + Vite（多页面）</text>
+    <rect x="18" y="40" width="270" height="34" rx="8" fill="#15171c"/>
+    <text x="34" y="62" font-size="13" fill="#ffbe50" font-weight="700">再来一条</text>
+    <text x="110" y="62" font-size="12" fill="#a8abb4">分镜台 · 放映室 · 导演意见</text>
+    <rect x="300" y="40" width="270" height="34" rx="8" fill="#f4efe4" stroke="#d8cbb3"/>
+    <text x="316" y="62" font-size="13" fill="#b23522" font-weight="700">百变片场</text>
+    <text x="392" y="62" font-size="12" fill="#5c554a">不变量 · 风格试镜 · 对比墙</text>
+    <rect x="582" y="40" width="300" height="34" rx="8" fill="#ffffff" stroke="#c9d1e3"/>
+    <text x="598" y="62" font-size="12" fill="#2b4c7e">共享组件：播放器、镜头卡、设置、SSE 实时进度</text>
+  </g>
+  <g stroke="#8a8f99" stroke-width="1.5" marker-end="url(#a3)" marker-start="url(#a3)">
+    <line x1="480" y1="148" x2="480" y2="174"/>
+  </g>
+  <text x="492" y="166" font-size="11" fill="#8a8f99">REST + Server-Sent Events</text>
+
+  <!-- 后端 -->
+  <g transform="translate(30 178)">
+    <rect width="900" height="208" rx="12" fill="#fff6ec" stroke="#f0d3b0"/>
+    <text x="18" y="28" font-size="13" font-weight="700" fill="#a85d00">后端 · Node.js 22 + Express（本机运行）</text>
+    <g font-size="12" fill="#3d3a35">
+      <rect x="18" y="42" width="206" height="150" rx="10" fill="#ffffff" stroke="#f0d3b0"/>
+      <text x="32" y="66" font-weight="700" fill="#1f1c17">AI 编排</text>
+      <text x="32" y="90">点子 → 分镜（JSON）</text>
+      <text x="32" y="110">导演意见 → 最小改动方案</text>
+      <text x="32" y="130">与画风无关的风格分镜</text>
+      <text x="32" y="150">提示词组装：风格/人物</text>
+      <text x="32" y="170">每镜原样复用，保证一致</text>
+
+      <rect x="238" y="42" width="206" height="150" rx="10" fill="#ffffff" stroke="#f0d3b0"/>
+      <text x="252" y="66" font-weight="700" fill="#1f1c17">生成队列</text>
+      <text x="252" y="90">按模型限制并发</text>
+      <text x="252" y="110">限流自动退避重试</text>
+      <text x="252" y="130">失败镜头一键重试</text>
+      <text x="252" y="150">重启后凭 taskId 续查</text>
+      <text x="252" y="170">相同镜头指纹复用</text>
+
+      <rect x="458" y="42" width="206" height="150" rx="10" fill="#ffffff" stroke="#f0d3b0"/>
+      <text x="472" y="66" font-weight="700" fill="#1f1c17">成片 · ffmpeg</text>
+      <text x="472" y="90">多镜头拼接、统一画幅</text>
+      <text x="472" y="110">软字幕（无需字体）</text>
+      <text x="472" y="130">封面、并排对比视频</text>
+      <text x="472" y="150">无 ffmpeg 时按镜头连播</text>
+
+      <rect x="678" y="42" width="204" height="150" rx="10" fill="#ffffff" stroke="#f0d3b0"/>
+      <text x="692" y="66" font-weight="700" fill="#1f1c17">项目存储 · 设置</text>
+      <text x="692" y="90">data/projects/*（本地）</text>
+      <text x="692" y="110">版本只引用镜头，</text>
+      <text x="692" y="130">同一段视频多版共用</text>
+      <text x="692" y="150">Key 存 data/settings.json</text>
+      <text x="692" y="170">（已在 .gitignore）</text>
+    </g>
+  </g>
+  <g stroke="#8a8f99" stroke-width="1.5" marker-end="url(#a3)">
+    <line x1="300" y1="388" x2="300" y2="414"/>
+    <line x1="660" y1="388" x2="660" y2="414"/>
+  </g>
+
+  <!-- 模型 -->
+  <g transform="translate(30 418)" font-size="12">
+    <rect width="420" height="82" rx="12" fill="#eef7f4" stroke="#bfe0d5"/>
+    <text x="18" y="26" font-size="13" font-weight="700" fill="#2c7a5f">编排大模型（兼容 OpenAI）</text>
+    <text x="18" y="50" fill="#3d3a35">天翼 TeleChat3 / Xing4.1（复用天翼 Key）</text>
+    <text x="18" y="70" fill="#3d3a35">也可换任意兼容接口；未配置时用内置模板</text>
+    <rect x="440" width="460" height="82" rx="12" fill="#f3effa" stroke="#d6cbee"/>
+    <text x="458" y="26" font-size="13" font-weight="700" fill="#6b4fbb">文生视频模型（设置里一键切换）</text>
+    <text x="458" y="50" fill="#3d3a35">天翼 Xing-Video2.0（开发测试） · 火山方舟 Seedance 2.5 Flash（路演）</text>
+    <text x="458" y="70" fill="#3d3a35">演示模式：本地占位视频走完整流程，不消耗额度</text>
+  </g>
+</svg>

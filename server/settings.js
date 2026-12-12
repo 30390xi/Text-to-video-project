@@ -124,6 +124,10 @@ export class Settings extends EventEmitter {
         arkApiKey: maskSecret(v.arkApiKey),
         llmApiKey: maskSecret(v.llmApiKey),
       },
+      // Key 从哪来：saved = 界面里保存的；env = .env / 环境变量；'' = 没有
+      keySources: Object.fromEntries(
+        [...SECRET_KEYS].map((k) => [k, this.overrides[k] ? 'saved' : this.base[k] ? 'env' : '']),
+      ),
       providers: PROVIDER_IDS.map((id) => ({
         ...PROVIDER_CAPABILITIES[id],
         configured: isProviderConfigured(id, v),
@@ -133,16 +137,20 @@ export class Settings extends EventEmitter {
     };
   }
 
-  /** 更新设置。密钥字段传空字符串表示清除；不传表示不变。 */
+  /**
+   * 更新设置。不传（undefined）表示不变；传空字符串或 null 表示删掉界面里保存的值，
+   * 回到 .env / 默认值（所以清除界面保存的 Key 后，.env 里的 Key 会重新生效）。
+   */
   async update(patch = {}) {
     const next = { ...this.overrides };
-    for (const [key, value] of Object.entries(patch)) {
-      if (!(key in DEFAULTS) || value === undefined) continue;
+    for (const [key, raw] of Object.entries(patch)) {
+      if (!(key in DEFAULTS) || raw === undefined) continue;
+      const value = raw === null ? '' : raw;
       if (key === 'videoProvider' && !PROVIDER_IDS.includes(value)) throw new Error(`未知的视频模型：${value}`);
       if (key === 'llmProvider' && !LLM_PROVIDERS.includes(value)) throw new Error(`未知的大模型来源：${value}`);
       if (key === 'resolution' && !['480p', '720p'].includes(value)) throw new Error('清晰度只能是 480p 或 720p');
-      if (SECRET_KEYS.has(key) && String(value).trim() === '') {
-        next[key] = '';
+      if (typeof value === 'string' && value.trim() === '') {
+        delete next[key];
         continue;
       }
       next[key] = coerce(key, value);
