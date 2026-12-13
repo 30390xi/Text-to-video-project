@@ -250,9 +250,9 @@ const statusMeta = (v) => VERSION_STATUS[v.status] ?? VERSION_STATUS.generating;
   border-radius: var(--radius-lg);
   border: 1px dashed var(--border-strong);
   background:
-    radial-gradient(60% 60% at 50% 40%, rgba(245, 165, 36, 0.08), transparent 70%),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 9px),
-    var(--tile-bg);
+    radial-gradient(60% 60% at 50% 40%, var(--accent-soft), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(16, 24, 40, 0.025) 0 2px, transparent 2px 9px),
+    var(--panel);
   display: flex;
   flex-direction: column;
   align-items: center;

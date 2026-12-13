@@ -86,6 +86,8 @@ p {
   padding: 0 20px;
   border-bottom: 1px solid var(--border);
   background: var(--header-bg, var(--bg));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   position: relative;
   z-index: 30;
 }
@@ -714,5 +716,16 @@ p {
   }
   .page {
     padding: 18px 16px 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -132,7 +132,7 @@ function hover(on) {
   gap: 6px;
   padding: 10px;
   text-align: center;
-  color: var(--tile-text, rgba(255, 255, 255, 0.82));
+  color: var(--tile-text, var(--text-2));
   font-size: 12.5px;
   width: 100%;
 }
@@ -142,14 +142,14 @@ function hover(on) {
 .st-running .tile-media,
 .st-downloading .tile-media {
   background:
-    radial-gradient(120% 80% at 20% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
-    var(--tile-bg, #111);
+    radial-gradient(120% 80% at 20% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+    var(--tile-bg, var(--panel-2));
 }
 .tile-progress {
   width: 62%;
   height: 4px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.12);
+  background: color-mix(in srgb, var(--text) 12%, transparent);
   overflow: hidden;
 }
 .tile-progress span {
@@ -157,7 +157,7 @@ function hover(on) {
   height: 100%;
   width: 30%;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.35);
+  background: color-mix(in srgb, var(--text) 32%, transparent);
 }
 .tile-progress span.run {
   background: var(--accent);

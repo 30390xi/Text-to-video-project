@@ -249,20 +249,23 @@ defineExpose({ play, pause, seek, toggle, playing, globalTime, total });
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: #000;
+  background: var(--panel);
+  border: 1px solid var(--border);
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
 }
 .vp:fullscreen {
   border-radius: 0;
+  border: 0;
+  background: #14171d;
   justify-content: center;
 }
 .vp-stage {
   position: relative;
   width: 100%;
   max-height: 68vh;
-  background: #000;
+  background: #1c2028;
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -352,12 +355,13 @@ video {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 10px;
-  background: #0b0b0c;
-  color: #e9e9ea;
+  padding: 8px 12px;
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+  color: var(--text);
 }
 .compact .vp-bar {
-  padding: 5px 7px;
+  padding: 5px 8px;
   gap: 5px;
 }
 .vp-btn {
@@ -368,12 +372,14 @@ video {
   border-radius: 6px;
   border: 0;
   background: transparent;
-  color: inherit;
+  color: var(--text-2);
   cursor: pointer;
   flex: none;
+  transition: background 0.15s, color 0.15s;
 }
 .vp-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--panel-2);
+  color: var(--text);
 }
 .vp-timeline {
   position: relative;
@@ -391,39 +397,44 @@ video {
   flex-basis: 0;
   min-width: 6px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--panel-2);
   position: relative;
   overflow: hidden;
   display: flex;
   align-items: center;
   padding: 0 6px;
+  color: var(--text-2);
   transition: background 0.15s;
 }
 .vp-seg:hover {
-  background: rgba(255, 255, 255, 0.26);
+  background: var(--border-strong);
 }
 .vp-seg.tone-keep {
-  background: color-mix(in srgb, var(--keep, #3ec7b5) 35%, transparent);
+  background: color-mix(in srgb, var(--keep, #0f766e) 22%, var(--panel-2));
+  color: var(--keep, #0f766e);
 }
 .vp-seg.tone-new {
-  background: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 24%, var(--panel-2));
+  color: var(--accent-text);
 }
 .vp-seg.tone-add {
-  background: color-mix(in srgb, var(--new, #a78bfa) 45%, transparent);
+  background: color-mix(in srgb, var(--new, #7c3aed) 22%, var(--panel-2));
+  color: var(--new, #7c3aed);
 }
 .vp-seg.active {
-  outline: 1.5px solid rgba(255, 255, 255, 0.85);
+  outline: 1.5px solid var(--accent);
   outline-offset: -1.5px;
 }
 .vp-seg.missing {
-  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.08) 0 6px, transparent 6px 12px);
+  background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--text) 7%, transparent) 0 6px, transparent 6px 12px);
 }
 .vp-seg-label {
   font-size: 11px;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  opacity: 0.88;
+  opacity: 0.92;
   pointer-events: none;
 }
 .vp-head {
@@ -432,14 +443,14 @@ video {
   bottom: -3px;
   width: 2px;
   margin-left: -1px;
-  background: #fff;
+  background: var(--accent);
   border-radius: 2px;
   pointer-events: none;
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 50%, transparent);
 }
 .vp-time {
   font-size: 12px;
-  opacity: 0.85;
+  color: var(--text-2);
   min-width: 36px;
   text-align: right;
 }

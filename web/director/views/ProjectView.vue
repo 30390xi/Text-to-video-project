@@ -306,7 +306,7 @@ async function saveTitle() {
   gap: 16px;
   border-color: var(--accent-border);
   background:
-    linear-gradient(180deg, rgba(245, 165, 36, 0.07), transparent 40%),
+    linear-gradient(180deg, var(--accent-soft), transparent 40%),
     var(--panel);
 }
 .shoot-head h3 {

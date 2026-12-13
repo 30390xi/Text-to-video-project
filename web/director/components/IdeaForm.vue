@@ -122,7 +122,7 @@ function submit() {
 .idea-top {
   padding: 18px 20px 8px;
   border-bottom: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(245, 165, 36, 0.05), transparent);
+  background: linear-gradient(180deg, var(--accent-soft), transparent 85%);
 }
 .idea-text {
   width: 100%;
